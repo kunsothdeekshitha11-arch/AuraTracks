@@ -17,8 +17,8 @@ lat = location.get('latitude')
 lon = location.get('longitude')
 
 if lat and lon:
-st.success(f"Latitude: {lat}, Longitude: {lon}")
-st.map({"lat": [lat], "lon": [lon]})
+    st.success(f"Latitude: {lat}, Longitude: {lon}")
+    st.map({"lat": [lat], "lon": [lon]})
 # Attempt to import Folium; fallback gracefully if unavailable
 try:
     import folium
