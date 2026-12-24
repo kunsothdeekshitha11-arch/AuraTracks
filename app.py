@@ -10,8 +10,8 @@ st.title("Streamlit Geolocation Example")
 location = streamlit_geolocation()
 
 if location:
-st.write("Location Data:")
-st.json(location)
+st.write    ("Location Data:")
+st.json    (location)
 
 lat = location.get('latitude')
 lon = location.get('longitude')
