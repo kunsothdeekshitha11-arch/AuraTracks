@@ -9,7 +9,7 @@ st.title("Streamlit Geolocation Example")
 # Get user's location
 location = streamlit_geolocation()
 
-if location:
+if  location:
 st.write    ("Location Data:")
 st.json    (location)
 
