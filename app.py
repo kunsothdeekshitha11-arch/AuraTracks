@@ -2,6 +2,23 @@ import math
 import streamlit as st
 import pandas as pd
 
+from streamlit_geolocation import streamlit_geolocation
+
+st.title("Streamlit Geolocation Example")
+
+# Get user's location
+location = streamlit_geolocation()
+
+if location:
+st.write("Location Data:")
+st.json(location)
+
+lat = location.get('latitude')
+lon = location.get('longitude')
+
+if lat and lon:
+st.success(f"Latitude: {lat}, Longitude: {lon}")
+st.map({"lat": [lat], "lon": [lon]})
 # Attempt to import Folium; fallback gracefully if unavailable
 try:
     import folium
@@ -251,3 +268,4 @@ with media_col:
         st.image(field_image, use_container_width=True)
     else:
         st.info("No site image uploaded. Use the sidebar to attach a photo.")
+
